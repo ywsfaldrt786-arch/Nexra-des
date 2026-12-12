@@ -121,8 +121,8 @@ fun DesktopEnvironment(
                     }
             ) {
                 val isCompactPhone = !isExternalDisplay && maxWidth < 600.dp
-                val rootWidthDp = rootWidthDp
-                val rootHeightDp = rootHeightDp
+                val rootWidthDp = maxWidth.value
+                val rootHeightDp = maxHeight.value
 
                 // Wallpaper background
                 WallpaperCanvas(preset = settings.wallpaper)
