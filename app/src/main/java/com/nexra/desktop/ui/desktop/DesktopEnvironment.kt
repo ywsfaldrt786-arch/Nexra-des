@@ -121,6 +121,8 @@ fun DesktopEnvironment(
                     }
             ) {
                 val isCompactPhone = !isExternalDisplay && maxWidth < 600.dp
+                val rootWidthDp = rootWidthDp
+                val rootHeightDp = rootHeightDp
 
                 // Wallpaper background
                 WallpaperCanvas(preset = settings.wallpaper)
@@ -146,14 +148,14 @@ fun DesktopEnvironment(
                         unreadNotifications = notifications.size,
                         isCompactPhone = isCompactPhone,
                         onBrandClick = {
-                            val w = maxWidth.value
-                            val h = (maxHeight.value - 120f).coerceAtLeast(300f)
+                            val w = rootWidthDp
+                            val h = (rootHeightDp - 120f).coerceAtLeast(300f)
                             windowManager.openOrFocusApp(NexraAppId.ABOUT, w, h, isCompactPhone)
                         },
                         onCycleWindow = { windowManager.cycleActiveWindow() },
                         onExternalDisplayClick = {
-                            val w = maxWidth.value
-                            val h = (maxHeight.value - 120f).coerceAtLeast(300f)
+                            val w = rootWidthDp
+                            val h = (rootHeightDp - 120f).coerceAtLeast(300f)
                             windowManager.openOrFocusApp(NexraAppId.SETTINGS, w, h, isCompactPhone)
                         },
                         onNotificationClick = { engine.toggleNotificationCenter() }
@@ -165,8 +167,8 @@ fun DesktopEnvironment(
                             .fillMaxWidth()
                             .weight(1f)
                     ) {
-                        val workspaceWidthDp = maxWidth.value
-                        val workspaceHeightDp = maxHeight.value
+                        val workspaceWidthDp = rootWidthDp
+                        val workspaceHeightDp = rootHeightDp
 
                         if (settings.showDesktopIcons) {
                             DesktopIconsGrid(
@@ -283,8 +285,8 @@ fun DesktopEnvironment(
                         AppLauncherOverlay(
                             onDismiss = { engine.closeAppLauncher() },
                             onLaunchApp = { appId ->
-                                val w = maxWidth.value
-                                val h = (maxHeight.value - 120f).coerceAtLeast(300f)
+                                val w = rootWidthDp
+                                val h = (rootHeightDp - 120f).coerceAtLeast(300f)
                                 windowManager.openOrFocusApp(appId, w, h, isCompactPhone)
                             }
                         )
@@ -298,8 +300,8 @@ fun DesktopEnvironment(
                         AppLauncherOverlay(
                             onDismiss = { engine.closeAppLauncher() },
                             onLaunchApp = { appId ->
-                                val w = maxWidth.value
-                                val h = (maxHeight.value - 120f).coerceAtLeast(300f)
+                                val w = rootWidthDp
+                                val h = (rootHeightDp - 120f).coerceAtLeast(300f)
                                 windowManager.openOrFocusApp(appId, w, h, isCompactPhone)
                             }
                         )

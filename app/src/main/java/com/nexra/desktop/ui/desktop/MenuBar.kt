@@ -18,7 +18,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.BatteryChargingFull
 import androidx.compose.material.icons.rounded.BatteryStd
-import androidx.compose.material.icons.rounded.CellCellularAlt
+import androidx.compose.material.icons.rounded.SignalCellularAlt
 import androidx.compose.material.icons.rounded.Lan
 import androidx.compose.material.icons.rounded.Monitor
 import androidx.compose.material.icons.rounded.Notifications
@@ -150,7 +150,7 @@ fun MenuBar(
             if (settings.showNetworkInMenuBar) {
                 val netIcon = when (systemStatus.networkType) {
                     NetworkType.WIFI -> Icons.Rounded.Wifi
-                    NetworkType.CELLULAR -> Icons.Rounded.CellCellularAlt
+                    NetworkType.CELLULAR -> Icons.Rounded.SignalCellularAlt
                     NetworkType.ETHERNET -> Icons.Rounded.Lan
                     NetworkType.NONE -> Icons.Rounded.WifiOff
                 }
